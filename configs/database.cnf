@@ -1,0 +1,22 @@
+# ==============================================================================
+# MariaDB Security Hardening Configuration
+# Deployed to /etc/my.cnf.d/99-hardening.cnf (RHEL) or
+# /etc/mysql/mariadb.conf.d/99-hardening.cnf (Debian/Ubuntu)
+# ==============================================================================
+
+[mysqld]
+# Bind exclusively to localhost to prevent external network exposure
+bind-address = 127.0.0.1
+
+# Disable DNS host name lookups for faster and safer authentication
+skip-name-resolve
+
+# Disable LOCAL INFILE to prevent arbitrary local file read via SQL injection
+local-infile = 0
+
+# Disable symbolic links to prevent filesystem traversal
+symbolic-links = 0
+
+# Standard UTF-8 encoding
+character-set-server = utf8mb4
+collation-server = utf8mb4_unicode_ci
